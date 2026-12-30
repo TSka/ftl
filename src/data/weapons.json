@@ -1,0 +1,677 @@
+{
+   "weapons" : [
+      {
+         "en" : "Burst Laser II",
+         "power" : 2,
+         "type" : "laser",
+         "id" : "LASER_BURST_3",
+         "charge" : 12,
+         "tier" : "S",
+         "icon" : "Burst_Laser_II.png",
+         "cost" : {
+            "scrap" : 80,
+            "rarity" : 4
+         }
+      },
+      {
+         "cost" : {
+            "rarity" : 1,
+            "scrap" : 65
+         },
+         "icon" : "Flak_Gun_I.png",
+         "tier" : "S",
+         "id" : "SHOTGUN",
+         "charge" : 10,
+         "type" : "flak",
+         "power" : 2,
+         "en" : "Flak I"
+      },
+      {
+         "type" : "laser",
+         "id" : "LASER_HEAVY_1",
+         "charge" : 9,
+         "en" : "Heavy Laser I",
+         "power" : 1,
+         "icon" : "Heavy_Laser_I.png",
+         "cost" : {
+            "scrap" : 50,
+            "rarity" : 2
+         },
+         "tier" : "S"
+      },
+      {
+         "charge" : 17,
+         "id" : "BEAM_2",
+         "type" : "beam",
+         "power" : 3,
+         "en" : "Halberd Beam",
+         "cost" : {
+            "rarity" : 2,
+            "scrap" : 65
+         },
+         "icon" : "Halberd_Beam.png",
+         "tier" : "S"
+      },
+      {
+         "type" : "ion",
+         "charge" : 4,
+         "id" : "ION_4",
+         "power" : 3,
+         "en" : "Ion Blast II",
+         "icon" : "Ion_Blast_2.png",
+         "cost" : {
+            "rarity" : 4,
+            "scrap" : 70
+         },
+         "tier" : "S"
+      },
+      {
+         "charge" : 22,
+         "id" : "BOMB_ION",
+         "type" : "bomb",
+         "en" : "Ion Bomb",
+         "power" : 1,
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 55
+         },
+         "icon" : "Ion_Bomb.png",
+         "tier" : "S"
+      },
+      {
+         "tier" : "S",
+         "icon" : "Chain_Vulcan.png",
+         "cost" : {
+            "scrap" : 95,
+            "rarity" : 5
+         },
+         "en" : "Vulcan",
+         "power" : 4,
+         "type" : "laser",
+         "charge" : 11.1,
+         "id" : "LASER_CHAINGUN_2"
+      },
+      {
+         "icon" : "Chain_Ion.png",
+         "cost" : {
+            "rarity" : 4,
+            "scrap" : 55
+         },
+         "tier" : "A",
+         "type" : "ion",
+         "charge" : 14,
+         "id" : "ION_CHAINGUN",
+         "en" : "Chain Ion",
+         "power" : 3
+      },
+      {
+         "tier" : "A",
+         "icon" : "Glaive.png",
+         "cost" : {
+            "scrap" : 95,
+            "rarity" : 5
+         },
+         "en" : "Glaive Beam",
+         "power" : 4,
+         "type" : "beam",
+         "charge" : 25,
+         "id" : "BEAM_3"
+      },
+      {
+         "tier" : "A",
+         "icon" : "Hull_Laser_1&2.png",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 75
+         },
+         "power" : 3,
+         "en" : "Hull Laser II",
+         "type" : "laser",
+         "id" : "LASER_HULL_2",
+         "charge" : 15
+      },
+      {
+         "power" : 1,
+         "en" : "Dual Laser",
+         "type" : "laser",
+         "charge" : 10,
+         "id" : "LASER_BURST_2",
+         "tier" : "A",
+         "icon" : "Burst_Laser_I.png",
+         "cost" : {
+            "source" : "start"
+         }
+      },
+      {
+         "type" : "laser",
+         "charge" : 11,
+         "id" : "LASER_BURST_2_A",
+         "en" : "Burst Laser I",
+         "power" : 2,
+         "icon" : "Burst_Laser_I.png",
+         "cost" : {
+            "scrap" : 50,
+            "rarity" : 1
+         },
+         "tier" : "A"
+      },
+      {
+         "icon" : "Flak_Gun_I.png",
+         "cost" : {
+            "source" : "start"
+         },
+         "tier" : "A",
+         "type" : "flak",
+         "id" : "SHOTGUN_PLAYER",
+         "charge" : 8,
+         "en" : "Advanced Flak",
+         "power" : 1
+      },
+      {
+         "en" : "Crystal Burst II",
+         "power" : 3,
+         "charge" : 17,
+         "id" : "CRYSTAL_BURST_2",
+         "type" : "crystal",
+         "tier" : "A",
+         "cost" : {
+            "source" : "crystal",
+            "scrap" : 20
+         },
+         "icon" : "Crystal_Burst_2.png"
+      },
+      {
+         "id" : "BEAM_FIRE",
+         "charge" : 20,
+         "type" : "beam",
+         "en" : "Fire Beam",
+         "power" : 2,
+         "cost" : {
+            "scrap" : 50,
+            "rarity" : 3
+         },
+         "icon" : "Fire_Beam.png",
+         "tier" : "A"
+      },
+      {
+         "en" : "Artemis Missiles",
+         "power" : 1,
+         "id" : "MISSILES_2_PLAYER",
+         "charge" : 11,
+         "type" : "missile",
+         "tier" : "A",
+         "cost" : {
+            "source" : "start"
+         },
+         "icon" : "Artemis,_Pegasus_Missiles.png"
+      },
+      {
+         "power" : 1,
+         "en" : "Small Bomb",
+         "type" : "bomb",
+         "id" : "BOMB_1",
+         "charge" : 13,
+         "tier" : "A",
+         "icon" : "S._Bomb.png",
+         "cost" : {
+            "scrap" : 45,
+            "rarity" : 1
+         }
+      },
+      {
+         "charge" : 13,
+         "id" : "CRYSTAL_HEAVY_1",
+         "type" : "crystal",
+         "en" : "Heavy Crystal I",
+         "power" : 1,
+         "cost" : {
+            "source" : "crystal",
+            "scrap" : 20
+         },
+         "icon" : "Heavy_Crystal_1.png",
+         "tier" : "A"
+      },
+      {
+         "tier" : "A",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 65
+         },
+         "icon" : "Chain_Laser_Weapon_2-1.png",
+         "en" : "Chain Laser",
+         "power" : 2,
+         "charge" : 16,
+         "id" : "LASER_CHAINGUN",
+         "type" : "laser"
+      },
+      {
+         "id" : "LASER_HEAVY_2",
+         "charge" : 13,
+         "type" : "laser",
+         "power" : 3,
+         "en" : "Heavy Laser II",
+         "cost" : {
+            "rarity" : 4,
+            "scrap" : 65
+         },
+         "icon" : "Heavy_Laser_II.png",
+         "tier" : "B"
+      },
+      {
+         "charge" : 14,
+         "id" : "LASER_HULL_1",
+         "type" : "laser",
+         "power" : 2,
+         "en" : "Hull Laser I",
+         "cost" : {
+            "scrap" : 55,
+            "rarity" : 2
+         },
+         "icon" : "Hull_Laser_1&2.png",
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "cost" : {
+            "rarity" : 4,
+            "scrap" : 80
+         },
+         "icon" : "Flak_Gun_II.png",
+         "en" : "Flak II",
+         "power" : 3,
+         "charge" : 21,
+         "id" : "SHOTGUN_2",
+         "type" : "flak"
+      },
+      {
+         "id" : "LASER_BURST_5",
+         "charge" : 19,
+         "type" : "laser",
+         "en" : "Burst Laser III",
+         "power" : 4,
+         "cost" : {
+            "rarity" : 4,
+            "scrap" : 95
+         },
+         "icon" : "Burst_Laser_III.png",
+         "tier" : "B"
+      },
+      {
+         "cost" : {
+            "scrap" : 70,
+            "rarity" : 3
+         },
+         "icon" : "Charge_Laser_II_Weapon.png",
+         "tier" : "B",
+         "charge" : 5,
+         "id" : "LASER_CHARGEGUN_2",
+         "type" : "laser",
+         "power" : 3,
+         "en" : "Laser Charger II"
+      },
+      {
+         "en" : "Laser Charger (S)",
+         "power" : 1,
+         "id" : "LASER_CHARGEGUN_PLAYER",
+         "charge" : 5.5,
+         "type" : "laser",
+         "tier" : "B",
+         "cost" : {
+            "source" : "start"
+         },
+         "icon" : "Laser_Charger_I.png"
+      },
+      {
+         "en" : "Hull Beam",
+         "power" : 2,
+         "charge" : 14,
+         "id" : "BEAM_HULL",
+         "type" : "beam",
+         "tier" : "B",
+         "cost" : {
+            "scrap" : 70,
+            "rarity" : 3
+         },
+         "icon" : "Hull_Beam.png"
+      },
+      {
+         "en" : "Swarm Missiles",
+         "power" : 2,
+         "id" : "MISSILE_CHARGEGUN",
+         "charge" : 7,
+         "type" : "missile",
+         "tier" : "B",
+         "cost" : {
+            "rarity" : 4,
+            "scrap" : 65
+         },
+         "icon" : "Swarm.png"
+      },
+      {
+         "cost" : {
+            "scrap" : 60,
+            "rarity" : 4
+         },
+         "icon" : "Breach_Bomb_1&2.png",
+         "tier" : "B",
+         "charge" : 17,
+         "id" : "BOMB_BREACH_2",
+         "type" : "bomb",
+         "power" : 2,
+         "en" : "Breach Bomb II"
+      },
+      {
+         "icon" : "Ion_Stunner_Weapon.png",
+         "cost" : {
+            "rarity" : 4,
+            "scrap" : 35
+         },
+         "tier" : "B",
+         "type" : "ion",
+         "charge" : 10,
+         "id" : "ION_STUN",
+         "power" : 1,
+         "en" : "Ion Stunner"
+      },
+      {
+         "type" : "beam",
+         "charge" : 16,
+         "id" : "BEAM_LONG",
+         "power" : 2,
+         "en" : "Pike Beam",
+         "icon" : "Pike_Beam.png",
+         "cost" : {
+            "rarity" : 2,
+            "scrap" : 55
+         },
+         "tier" : "B"
+      },
+      {
+         "icon" : "Hermes,_Breach,_Hull_Missiles.png",
+         "cost" : {
+            "scrap" : 45,
+            "rarity" : 2
+         },
+         "tier" : "B",
+         "type" : "missile",
+         "charge" : 14,
+         "id" : "MISSILES_3",
+         "power" : 3,
+         "en" : "Hermes Missile"
+      },
+      {
+         "type" : "missile",
+         "id" : "MISSILES_HULL",
+         "charge" : 17,
+         "power" : 2,
+         "en" : "Hull Missile",
+         "icon" : "Hermes,_Breach,_Hull_Missiles.png",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 65
+         },
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "cost" : {
+            "scrap" : 30,
+            "rarity" : 3
+         },
+         "icon" : "Ion_Blast.png",
+         "en" : "Ion Blast",
+         "power" : 1,
+         "charge" : 8,
+         "id" : "ION_1",
+         "type" : "ion"
+      },
+      {
+         "icon" : "Charge_Ion_Weapon.png",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 50
+         },
+         "tier" : "B",
+         "type" : "ion",
+         "id" : "ION_CHARGEGUN",
+         "charge" : 6,
+         "power" : 2,
+         "en" : "Ion Charger"
+      },
+      {
+         "icon" : "Antibiobeam.png",
+         "cost" : {
+            "scrap" : 50,
+            "rarity" : 5
+         },
+         "tier" : "C",
+         "type" : "beam",
+         "id" : "BEAM_BIO",
+         "charge" : 16,
+         "en" : "Anti-Bio Beam",
+         "power" : 2
+      },
+      {
+         "id" : "BOMB_FIRE",
+         "charge" : 15,
+         "type" : "bomb",
+         "en" : "Fire Bomb",
+         "power" : 2,
+         "cost" : {
+            "scrap" : 50,
+            "rarity" : 2
+         },
+         "icon" : "Firebomb.png",
+         "tier" : "C"
+      },
+      {
+         "type" : "bomb",
+         "charge" : 17,
+         "id" : "BOMB_STUN",
+         "power" : 1,
+         "en" : "Stun Bomb",
+         "icon" : "Stun_Bomb_n.png",
+         "cost" : {
+            "rarity" : 2,
+            "scrap" : 45
+         },
+         "tier" : "C"
+      },
+      {
+         "id" : "CRYSTAL_BURST_1",
+         "charge" : 15,
+         "type" : "crystal",
+         "power" : 2,
+         "en" : "Crystal Burst I",
+         "cost" : {
+            "source" : "crystal",
+            "scrap" : 20
+         },
+         "icon" : "FTL_Crystal_B._l.png",
+         "tier" : "C"
+      },
+      {
+         "power" : 3,
+         "en" : "Heavy Crystal II",
+         "type" : "crystal",
+         "charge" : 19,
+         "id" : "CRYSTAL_HEAVY_2",
+         "tier" : "C",
+         "icon" : "Heavy_Crystal_2.png",
+         "cost" : {
+            "source" : "crystal",
+            "scrap" : 20
+         }
+      },
+      {
+         "icon" : "Heavy_Ion.png",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 45
+         },
+         "tier" : "C",
+         "type" : "ion",
+         "id" : "ION_2",
+         "charge" : 13,
+         "en" : "Heavy Ion",
+         "power" : 2
+      },
+      {
+         "type" : "laser",
+         "charge" : 6,
+         "id" : "LASER_CHARGEGUN",
+         "power" : 2,
+         "en" : "Laser Charger",
+         "icon" : "Laser_Charger_I.png",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 55
+         },
+         "tier" : "C"
+      },
+      {
+         "type" : "laser",
+         "id" : "LASER_HEAVY_1_SP",
+         "charge" : 10,
+         "power" : 2,
+         "en" : "Heavy Pierce Laser",
+         "icon" : "Heavy_Laser_I.png",
+         "cost" : {
+            "source" : "start"
+         },
+         "tier" : "C"
+      },
+      {
+         "power" : 3,
+         "en" : "Breach Missiles",
+         "type" : "missile",
+         "charge" : 22,
+         "id" : "MISSILES_BREACH",
+         "tier" : "C",
+         "icon" : "Hermes,_Breach,_Hull_Missiles.png",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 65
+         }
+      },
+      {
+         "tier" : "C",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 60
+         },
+         "icon" : "Artemis,_Pegasus_Missiles.png",
+         "power" : 3,
+         "en" : "Pegasus Missile",
+         "id" : "MISSILES_BURST",
+         "charge" : 20,
+         "type" : "missile"
+      },
+      {
+         "tier" : "C",
+         "cost" : {
+            "source" : "start"
+         },
+         "icon" : "Breach_Bomb_1&2.png",
+         "power" : 1,
+         "en" : "Breach Bomb I",
+         "charge" : 9,
+         "id" : "BOMB_BREACH_1",
+         "type" : "bomb"
+      },
+      {
+         "type" : "bomb",
+         "id" : "BOMB_LOCK",
+         "charge" : 15,
+         "en" : "Crystal Lockdown Bomb",
+         "power" : 1,
+         "icon" : "FTL_Lock_B..png",
+         "cost" : {
+            "source" : "rock",
+            "scrap" : 45
+         },
+         "tier" : "C"
+      },
+      {
+         "power" : 1,
+         "en" : "Mini Beam",
+         "type" : "beam",
+         "charge" : 12,
+         "id" : "BEAM_1",
+         "tier" : "B",
+         "icon" : "Minibeam.png",
+         "cost" : {
+            "source" : "start"
+         }
+      },
+      {
+         "charge" : 18,
+         "id" : "BOMB_HEAL",
+         "type" : "bomb",
+         "power" : 1,
+         "en" : "Healing Burst",
+         "cost" : {
+            "rarity" : 3,
+            "scrap" : 40
+         },
+         "icon" : "Healing_Burst.png",
+         "tier" : "C"
+      },
+      {
+         "power" : 1,
+         "en" : "Repair Burst",
+         "type" : "bomb",
+         "charge" : 14,
+         "id" : "BOMB_HEAL_SYSTEM",
+         "tier" : "C",
+         "icon" : "Repair_Burst.png",
+         "cost" : {
+            "scrap" : 40,
+            "rarity" : 3
+         }
+      },
+      {
+         "tier" : "D",
+         "icon" : "Basic_Laser.png",
+         "cost" : {
+            "source" : "start"
+         },
+         "en" : "Basic Laser",
+         "power" : 1,
+         "type" : "laser",
+         "charge" : 10,
+         "id" : "LASER_BURST_1"
+      },
+      {
+         "id" : "MISSILES_1",
+         "charge" : 9,
+         "type" : "missile",
+         "en" : "Leto Missiles",
+         "power" : 1,
+         "cost" : {
+            "source" : "start"
+         },
+         "icon" : "Artemis,_Pegasus_Missiles.png",
+         "tier" : "D"
+      }
+   ],
+   "meta" : {
+      "game_version" : "1.6.14",
+      "types" : {
+         "ion" : 4,
+         "beam" : 3,
+         "crystal" : 7,
+         "flak" : 2,
+         "missile" : 5,
+         "bomb" : 6,
+         "laser" : 1
+      },
+      "tiers" : {
+         "A" : 1,
+         "D" : 4,
+         "B" : 2,
+         "S" : 0,
+         "C" : 3
+      }
+   }
+}

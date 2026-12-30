@@ -1,0 +1,100 @@
+{
+   "modules" : [
+      {
+         "kind" : "system",
+         "id" : "shields",
+         "upgrade_lines" : 3,
+         "tier" : "S"
+      },
+      {
+         "kind" : "system",
+         "id" : "engines",
+         "upgrade_lines" : 3,
+         "tier" : "A"
+      },
+      {
+         "kind" : "system",
+         "id" : "weapons",
+         "upgrade_lines" : 3,
+         "tier" : "A"
+      },
+      {
+         "kind" : "system",
+         "id" : "cloaking",
+         "tier" : "S",
+         "upgrade_lines" : 3
+      },
+      {
+         "kind" : "system",
+         "id" : "hacking",
+         "tier" : "A",
+         "upgrade_lines" : 3
+      },
+      {
+         "id" : "teleporter",
+         "kind" : "system",
+         "tier" : "A",
+         "upgrade_lines" : 3
+      },
+      {
+         "upgrade_lines" : 3,
+         "tier" : "A",
+         "kind" : "system",
+         "id" : "clonebay"
+      },
+      {
+         "upgrade_lines" : 3,
+         "tier" : "B",
+         "id" : "drones",
+         "kind" : "system"
+      },
+      {
+         "upgrade_lines" : 3,
+         "tier" : "B",
+         "kind" : "subsystem",
+         "id" : "battery"
+      },
+      {
+         "kind" : "system",
+         "id" : "medbay",
+         "tier" : "B",
+         "upgrade_lines" : 3
+      },
+      {
+         "id" : "oxygen",
+         "kind" : "system",
+         "tier" : "B",
+         "upgrade_lines" : 3
+      },
+      {
+         "kind" : "subsystem",
+         "id" : "pilot",
+         "tier" : "B",
+         "upgrade_lines" : 3
+      },
+      {
+         "tier" : "C",
+         "upgrade_lines" : 3,
+         "kind" : "subsystem",
+         "id" : "sensors"
+      },
+      {
+         "kind" : "subsystem",
+         "id" : "doors",
+         "upgrade_lines" : 3,
+         "tier" : "C"
+      },
+      {
+         "id" : "artillery",
+         "kind" : "system",
+         "upgrade_lines" : 3,
+         "tier" : "C"
+      },
+      {
+         "kind" : "system",
+         "id" : "mind",
+         "tier" : "B",
+         "upgrade_lines" : 3
+      }
+   ]
+}

@@ -1,4 +1,6 @@
 #!/usr/bin/perl
+# ОДНОРАЗОВЫЙ исследовательский скрипт: пути заточены под момент написания,
+# к текущей схеме src/data не приспособлен. В репозитории — как история происхождения данных.
 # Дособирает страницы всех категорий «* Events» и повторяет сопоставление квестов.
 use strict; use warnings; use utf8;
 use JSON::PP;
@@ -6,7 +8,7 @@ use Encode qw(decode);
 binmode STDOUT, ':encoding(UTF-8)';
 
 my $UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
-my $dir = '/c/Users/tstes/ftl-tier-list/quests_wiki';
+my $dir = '/c/Users/tstes/AppData/Local/Temp/ftl-research/quests_wiki';
 
 sub api_get {
   my $url = shift;
@@ -52,7 +54,7 @@ for my $t (sort keys %titles) {
 print "Скачано всего: $ok, пропущено: $miss\n";
 
 # 4) сопоставление (включая q_*.txt из первого захода)
-open my $qf, '<:raw', '/c/Users/tstes/ftl-tier-list/quests.json' or die $!;
+open my $qf, '<:raw', '/c/Users/tstes/AppData/Local/Temp/ftl-research/quests.json' or die $!;
 local $/; my $qj = <$qf>; close $qf;
 my @quests = @{JSON::PP::decode_json($qj)->{quests}};
 

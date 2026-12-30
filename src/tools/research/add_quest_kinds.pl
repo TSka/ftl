@@ -1,10 +1,12 @@
 #!/usr/bin/perl
+# ОДНОРАЗОВЫЙ исследовательский скрипт: пути заточены под момент написания,
+# к текущей схеме src/data не приспособлен. В репозитории — как история происхождения данных.
 # Проставляет kind («квест»/«событие») в quests.json и добавляет астероидные события.
 use strict; use warnings; use utf8; use JSON::PP;
 use Encode qw(decode encode);
 binmode STDOUT, ':encoding(UTF-8)';
 
-my $p = '/c/Users/tstes/ftl-tier-list/quests.json';
+my $p = '/c/Users/tstes/AppData/Local/Temp/ftl-research/quests.json';
 open my $f, '<:raw', $p or die $!; local $/; my $j = <$f>; close $f;
 my $d = JSON::PP::decode_json($j);
 

@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__L:ui_doc_title__</title>
+<style>
+:root {
+  --bg: #0e1420; --panel: #17202f; --line: #26334a; --text: #cdd7e4;
+  --dim: #7d8ca3; --accent: #4fc3f7;
+  --tS: #ff4d5a; --tA: #ff9a3d; --tB: #ffd24a; --tC: #a6d953; --tD: #4cb878;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 20px 16px 40px; position: relative }
+h1 { font-size: 26px; margin: 6px 0 4px; letter-spacing: .3px; color: #eef4fb }
+h1 small { color: var(--accent); font-weight: 600 }
+.sub { color: var(--dim); margin: 0 0 14px; font-size: 13.5px }
+.langbox { position: absolute; top: 16px; right: 16px; z-index: 60 }
+.langcur { display: inline-flex; align-items: center; gap: 7px; background: var(--panel);
+  color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 4px 9px;
+  font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .5px; cursor: pointer }
+.langcur:hover { border-color: var(--accent) }
+.langcur img, .langopt img { width: 17px; height: 11px; display: block; border-radius: 2px;
+  outline: 1px solid rgba(255,255,255,.18) }
+.langcur .caret { color: var(--dim); font-size: 10px; margin-left: 2px }
+.langbox.open .langcur { border-color: var(--accent); background: #1f3550 }
+.langpanel { display: none; position: absolute; top: calc(100% + 4px); right: 0; min-width: 92px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5) }
+.langbox.open .langpanel { display: block }
+.langopt { display: flex; align-items: center; gap: 8px; width: 100%; background: none;
+  color: var(--text); border: 0; border-radius: 5px; padding: 5px 9px; font: inherit;
+  font-size: 12.5px; font-weight: 600; letter-spacing: .5px; cursor: pointer; text-align: left }
+.langopt:hover { background: #1f3550 }
+.langopt.on { background: #1f3550; color: #fff; box-shadow: inset 2px 0 0 var(--accent) }
+mark.hl { background: rgba(79,195,247,.22); color: inherit; border-radius: 3px; padding: 0 1px }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px }
+.tabbtn { background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer }
+.tabbtn:hover { border-color: var(--accent) }
+.tabbtn.on { background: #1f3550; border-color: var(--accent); color: #fff }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px }
+.legend { color: var(--dim); font-size: 12.5px; margin: -6px 0 10px }
+.controls select { background: var(--panel); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 8px; font: inherit; font-size: 13px; cursor: pointer }
+.controls select:hover, .controls select:focus { border-color: var(--accent); outline: none }
+#q, #qquests, #qaug { flex: 1 1 220px; min-width: 200px; background: var(--panel); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font: inherit; outline: none }
+#q:focus, #qquests:focus, #qaug:focus { border-color: var(--accent) }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel) }
+table { border-collapse: collapse; width: 100%; min-width: 1080px }
+thead th { position: sticky; top: 0; background: #1b2637; color: #9fb2cb; font-size: 12.5px;
+  text-transform: uppercase; letter-spacing: .6px; padding: 10px; text-align: left;
+  border-bottom: 1px solid var(--line); white-space: nowrap; z-index: 2 }
+thead th[data-k] { cursor: pointer; user-select: none }
+thead th[data-k]:hover { color: var(--accent) }
+thead th .arr { font-size: 10px; color: var(--accent) }
+tbody td { padding: 9px 10px; border-bottom: 1px solid #1e2a3d; vertical-align: middle }
+tbody tr:hover { background: #1c2739 }
+tbody tr:last-child td { border-bottom: none }
+.badge { display: inline-block; min-width: 34px; height: 34px; line-height: 34px; text-align: center;
+  font-weight: 800; font-size: 15px; border-radius: 8px; color: #10141c; padding: 0 6px }
+.tS { background: var(--tS) } .tA { background: var(--tA) } .tB { background: var(--tB) }
+.tC { background: var(--tC) } .tD { background: var(--tD) }
+.d-easy { background: var(--tD) } .d-mid { background: var(--tB) }
+.d-hard { background: var(--tA) } .d-brutal { background: var(--tS) }
+.wname { display: flex; align-items: center; gap: 12px; min-width: 220px }
+.wname img { max-height: 44px; max-width: 118px; image-rendering: pixelated; flex: 0 0 auto }
+.wname img.sicon { max-height: 20px; max-width: 20px; image-rendering: auto }
+.wname .loc { display: block; font-weight: 600; color: #e8eef7 }
+.wname .en { display: block; color: var(--dim); font-size: 12.5px }
+html[lang="en"] .wname .en.dup { display: none }
+.type { color: var(--dim); white-space: nowrap }
+.upg { font-size: 12.5px; color: #9fb2cb; min-width: 190px }
+.upg div { margin-bottom: 3px }
+.num { white-space: nowrap }
+.num small { color: var(--dim); font-style: normal; margin-left: 2px }
+.price { white-space: nowrap }
+.price small { display: block; color: var(--dim); font-size: 12px }
+.note { color: #a8b6c9; font-size: 13.5px; min-width: 230px }
+#empty, #qempty, #aempty { display: none; padding: 26px; text-align: center; color: var(--dim) }
+.qcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 10px }
+.qtitle { font-weight: 700; color: #e8eef7; font-size: 15.5px; margin-bottom: 6px }
+.qkind { display: inline-block; vertical-align: 1px; font-size: 11px; font-weight: 600;
+  border-radius: 5px; padding: 1px 7px; margin-right: 8px; border: 1px solid var(--line) }
+.qkind.kq { color: #7fd0ff; border-color: #2b4f6e; background: #14293c }
+.qkind.ke { color: var(--dim); background: #1a2334 }
+.qtext { color: #a8b6c9; font-size: 13.5px; margin-bottom: 8px }
+.qwiki { color: #9fb2cb; font-size: 13px }
+.qchoices { margin: 0; padding-left: 20px }
+.qchoices li { margin-bottom: 7px }
+.qchoices .qchoices { margin: 6px 0 2px; padding-left: 14px; border-left: 2px solid var(--line) }
+.qevtext { color: #8fa1b8; font-style: italic; font-size: 13px; margin: 5px 0 4px }
+.qrand { margin: 5px 0 2px }
+.qvar { color: #a8b6c9; font-size: 13px; margin-bottom: 3px; padding-left: 8px }
+.qvar .pct { display: inline-block; min-width: 38px; color: #d9b13b; font-weight: 700; font-size: 12px }
+.qlabel { margin-top: 10px; font-size: 11.5px; text-transform: uppercase; letter-spacing: .6px;
+  color: var(--accent); font-weight: 700 }
+.qchoice { color: var(--text) }
+.qchoice.blue { color: var(--accent) }
+.qchoice.blue::before { content: "◆ "; font-size: 11px; vertical-align: 2px }
+.qchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px }
+.qchips span { background: #1e2a3d; border-radius: 6px; padding: 2px 8px; font-size: 12px; color: #9fb2cb }
+footer { margin-top: 18px; color: var(--dim); font-size: 12.5px; line-height: 1.6 }
+footer a { color: var(--accent); text-decoration: none }
+footer a:hover { text-decoration: underline }
+@media (max-width: 700px) { h1 { font-size: 21px } .note { min-width: 0 } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="langbox" id="langbox">
+    <button type="button" class="langcur" id="langcur" aria-haspopup="listbox" aria-expanded="false" aria-label="Language">
+      <img id="langflag" src="__LANGFLAG_EN__" alt=""><span id="langcode">EN</span><span class="caret">▾</span>
+    </button>
+    <div class="langpanel" id="langpanel" role="listbox">__LANGOPTS__</div>
+  </div>
+  <h1><span data-lk="ui_h1">__L:ui_h1__</span> <small>FTL: Faster Than Light</small></h1>
+  <p class="sub" data-lk="ui_sub">__L:ui_sub__</p>
+  <nav class="tabs">
+    <button class="tabbtn on" data-tab="weapons" data-lk="ui_tab_weapons">__L:ui_tab_weapons__</button>
+    <button class="tabbtn" data-tab="modules" data-lk="ui_tab_modules">__L:ui_tab_modules__</button>
+    <button class="tabbtn" data-tab="augments" data-lk="ui_tab_augments">__L:ui_tab_augments__</button>
+    <button class="tabbtn" data-tab="sectors" data-lk="ui_tab_sectors">__L:ui_tab_sectors__</button>
+    <button class="tabbtn" data-tab="quests" data-lk="ui_tab_quests">__L:ui_tab_quests__</button>
+  </nav>
+</header>
+
+<section class="tab" id="tab-weapons">
+  <div class="controls">
+    <input id="q" type="search" data-lph="ui_search_weapons" placeholder="__L:ui_search_weapons__">
+    <select id="typesel" aria-label="__L:ui_all_types__">
+      <option value="all" data-lk="ui_all_types">__L:ui_all_types__</option>__TYPEOPTS__
+    </select>
+    <select id="powersel" aria-label="__L:ui_all_power__">
+      <option value="all" data-lk="ui_all_power">__L:ui_all_power__</option>
+      <option value="1">1⚡</option><option value="2">2⚡</option>
+      <option value="3">3⚡</option><option value="4">4⚡</option>
+    </select>
+  </div>
+  <div class="legend" data-lk="ui_legend_tiers">__L:ui_legend_tiers__</div>
+  <div class="tablewrap">
+  <table id="tbl">
+  <thead><tr>
+    <th data-k="tier" data-lk="ui_h_tier">__L:ui_h_tier__</th><th data-lk="ui_h_weapon">__L:ui_h_weapon__</th><th data-k="type" data-lk="ui_h_type">__L:ui_h_type__</th>
+    <th data-k="power" data-lk="ui_h_power">__L:ui_h_power__</th><th data-k="charge" data-lk="ui_h_charge">__L:ui_h_charge__</th>
+    <th data-lk="ui_h_damage">__L:ui_h_damage__</th><th data-k="price" data-lk="ui_h_price">__L:ui_h_price__</th><th data-lk="ui_h_why">__L:ui_h_why__</th>
+  </tr></thead>
+  <tbody>
+__WROWS__
+  </tbody>
+  </table>
+  <div id="empty" data-lk="ui_empty_generic">__L:ui_empty_generic__</div>
+  </div>
+</section>
+
+<section class="tab" id="tab-modules">
+  <div class="legend" data-lk="ui_legend_tiers">__L:ui_legend_tiers__</div>
+  <div class="tablewrap">
+  <table id="tblmod">
+  <thead><tr><th data-lk="ui_h_tier">__L:ui_h_tier__</th><th data-lk="ui_h_system">__L:ui_h_system__</th><th data-lk="ui_h_kind">__L:ui_h_kind__</th><th data-lk="ui_h_power_range">__L:ui_h_power_range__</th><th data-lk="ui_h_full_upg">__L:ui_h_full_upg__</th><th data-lk="ui_h_levels">__L:ui_h_levels__</th><th data-lk="ui_h_why">__L:ui_h_why__</th></tr></thead>
+  <tbody>
+__MROWS__
+  </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="tab" id="tab-augments">
+  <div class="controls">
+    <input id="qaug" type="search" data-lph="ui_search_augs" placeholder="__L:ui_search_augs__">
+  </div>
+  <div class="legend" data-lk="ui_legend_tiers">__L:ui_legend_tiers__</div>
+  <div class="tablewrap">
+  <table id="tblaug">
+  <thead><tr><th data-lk="ui_h_tier">__L:ui_h_tier__</th><th data-lk="ui_h_aug">__L:ui_h_aug__</th><th data-lk="ui_h_effect">__L:ui_h_effect__</th><th data-lk="ui_h_cost_src">__L:ui_h_cost_src__</th><th data-lk="ui_h_why">__L:ui_h_why__</th></tr></thead>
+  <tbody>
+__AROWS__
+  </tbody>
+  </table>
+  <div id="aempty" data-lk="ui_empty_generic">__L:ui_empty_generic__</div>
+  </div>
+</section>
+
+<section class="tab" id="tab-sectors">
+  <div class="legend" data-lk="ui_legend_diff">__L:ui_legend_diff__</div>
+  <div class="tablewrap">
+  <table id="tblsec">
+  <thead><tr><th data-k="diff" data-lk="ui_h_diff">__L:ui_h_diff__</th><th data-k="name" data-lk="ui_h_sector">__L:ui_h_sector__</th><th data-k="tag" data-lk="ui_h_type">__L:ui_h_type__</th><th data-lk="ui_h_expect">__L:ui_h_expect__</th></tr></thead>
+  <tbody>
+__SROWS__
+  </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="tab" id="tab-quests">
+  <div class="controls">
+    <input id="qquests" type="search" data-lph="ui_search_quests" placeholder="__L:ui_search_quests__">
+  </div>
+  <div id="qlist">
+__QCARDS__
+  </div>
+  <div id="qempty" data-lk="ui_empty_generic">__L:ui_empty_generic__</div>
+</section>
+
+<footer>
+  <div data-lk="ui_footer_1">__L:ui_footer_1__</div>
+  <div data-lh="ui_footer_2">__H:ui_footer_2__</div>
+  <div data-lk="ui_footer_3">__L:ui_footer_3__</div>
+</footer>
+</div>
+<script>
+(function () {
+  function each(list, fn) { for (var i = 0; i < list.length; i++) fn(list[i], i) }
+  // поиск: «|» работает как ИЛИ («лазер|щит»)
+  function matchAny(lowerText, query) {
+    if (!query) return true;
+    var parts = query.split('|');
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].replace(/^\s+|\s+$/g, '');
+      if (p && lowerText.indexOf(p) !== -1) return true;
+    }
+    return parts.length === 0;
+  }
+
+  // ---------- переключатель языка (кастомный дропдаун с флагами) ----------
+  var LOCS = __LOCJSON__;
+  var FLAGS = __FLAGSJSON__;
+  var LANGCODES = __LANGCODES__;
+  var langbox = document.getElementById('langbox');
+  var langcur = document.getElementById('langcur');
+  var langflag = document.getElementById('langflag');
+  var langcode = document.getElementById('langcode');
+  var langopts = document.querySelectorAll('.langopt');
+  var filtersReady = false;
+  function closeLang() {
+    langbox.classList.remove('open');
+    langcur.setAttribute('aria-expanded', 'false');
+  }
+  function locVal(dict, k) {
+    if (dict[k] != null) return dict[k];
+    if (LOCS.en && LOCS.en[k] != null) return LOCS.en[k];   // нет перевода — английский, как в игре
+    return null;
+  }
+  function applyLang(l) {
+    var dict = LOCS[l] || {};
+    each(document.querySelectorAll('[data-lk]'), function (el) {
+      var v = locVal(dict, el.getAttribute('data-lk'));
+      if (v == null) return;
+      var ca = el.getAttribute('data-ca');
+      el.textContent = (ca != null && v.indexOf('%s') !== -1) ? v.replace('%s', ca) : v;
+    });
+    each(document.querySelectorAll('[data-lh]'), function (el) {
+      var v = locVal(dict, el.getAttribute('data-lh'));
+      if (v != null) el.innerHTML = v;
+    });
+    each(document.querySelectorAll('[data-lph]'), function (el) {
+      var v = locVal(dict, el.getAttribute('data-lph'));
+      if (v != null) el.setAttribute('placeholder', v);
+    });
+    each(document.querySelectorAll('[data-lkt]'), function (el) {
+      var keys = el.getAttribute('data-lkt').split('|'), parts = [];
+      for (var i = 0; i < keys.length; i++) {
+        var v = locVal(dict, keys[i]);
+        if (v != null && v !== '') parts.push(v);
+      }
+      if (parts.length) el.setAttribute('title', parts.join('\n'));
+    });
+    if (langflag && FLAGS[l]) langflag.src = FLAGS[l];
+    if (langcode && LANGCODES[l]) langcode.textContent = LANGCODES[l];
+    each(langopts, function (b) {
+      if (b.getAttribute('data-lang') === l) b.classList.add('on');
+      else b.classList.remove('on');
+    });
+    var dt = LOCS[l] && LOCS[l]['ui_doc_title'];
+    if (dt) document.title = dt;
+    document.documentElement.setAttribute('lang', l);
+    try { localStorage.setItem('ftlLang', l) } catch (e) {}
+    if (filtersReady) { apply(); applyA(); qq.oninput(); }   // пересобрать подсветку поиска
+  }
+  var savedLang = 'en';
+  try { savedLang = localStorage.getItem('ftlLang') || 'en' } catch (e) {}
+  var langOk = false;
+  each(langopts, function (b) { if (b.getAttribute('data-lang') === savedLang) langOk = true });
+  if (!langOk) savedLang = 'en';
+  applyLang(savedLang);
+  langcur.onclick = function () {
+    if (langbox.classList.contains('open')) closeLang();
+    else { langbox.classList.add('open'); langcur.setAttribute('aria-expanded', 'true') }
+  };
+  each(langopts, function (b) {
+    b.onclick = function () { closeLang(); applyLang(b.getAttribute('data-lang')) };
+  });
+  document.addEventListener('click', function (e) {
+    if (langbox.classList.contains('open') && !langbox.contains(e.target)) closeLang();
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Escape' || e.keyCode === 27) && langbox.classList.contains('open')) closeLang();
+  });
+
+  // ---------- подсветка найденного (мягкая) ----------
+  function parseTerms(q) {
+    var out = [], parts = (q || '').split('|');
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].replace(/^\s+|\s+$/g, '');
+      if (p.length >= 2) out.push(p);
+    }
+    return out;
+  }
+  function unmark(root) {
+    var marks = root.querySelectorAll('mark.hl');
+    for (var i = marks.length - 1; i >= 0; i--) {
+      var m = marks[i], p = m.parentNode;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    }
+  }
+  function markTerm(node, term, nodes) {
+    var cur = node;
+    var pos = cur.textContent.toLowerCase().indexOf(term);
+    while (pos !== -1) {
+      var parent = cur.parentNode;
+      var tail = cur.splitText(pos);            // tail = от совпадения до конца узла
+      var after = tail.splitText(term.length);  // tail = ровно совпадение, after = остаток
+      var m = document.createElement('mark');
+      m.className = 'hl';
+      m.appendChild(parent.removeChild(tail));  // переносим текст узла внутрь <mark>, без копии
+      parent.insertBefore(m, after);
+      if (nodes) nodes.push(after);
+      cur = after;
+      pos = cur.textContent.toLowerCase().indexOf(term);
+    }
+  }
+  function highlight(root, terms) {
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (var t = 0; t < terms.length; t++) {
+      var term = terms[t].toLowerCase();
+      if (term.length < 2) continue;
+      for (var i = 0; i < nodes.length; i++) markTerm(nodes[i], term, nodes);
+    }
+  }
+
+  var tabs = document.querySelectorAll('.tabbtn');
+  // стартовое состояние: активна вкладка «Оружие», остальные скрыты
+  each(document.querySelectorAll('.tab'), function (s) {
+    s.style.display = (s.id === 'tab-weapons') ? '' : 'none';
+  });
+  each(tabs, function (b) {
+    b.onclick = function () {
+      each(tabs, function (x) { x.classList.remove('on') });
+      b.classList.add('on');
+      var id = b.getAttribute('data-tab');
+      each(document.querySelectorAll('.tab'), function (s) {
+        s.style.display = (s.id === 'tab-' + id) ? '' : 'none';
+      });
+      // поиск локален для вкладки: при переключении сбрасываем её поиск/фильтры
+      if (id === 'weapons') { q.value = ''; typesel.value = 'all'; powersel.value = 'all'; curType = 'all'; curPower = 'all'; apply(); }
+      if (id === 'augments') { resetAfilter(); }
+      if (id === 'quests')  { qq.value = ''; qq.oninput(); }
+    };
+  });
+  var tierOrder = { S: 0, A: 1, B: 2, C: 3, D: 4 };
+  var typeOrder = {__TYPES__};
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#tbl tbody tr'));
+  var tbody = document.querySelector('#tbl tbody');
+  var q = document.getElementById('q');
+  var typesel = document.getElementById('typesel');
+  var powersel = document.getElementById('powersel');
+  var curType = 'all', curPower = 'all', sortKey = null, sortDir = 1;
+
+  function apply() {
+    var s = q.value.toLowerCase(), shown = 0, i, r;
+    var terms = parseTerms(q.value);
+    unmark(tbody);
+    for (i = 0; i < rows.length; i++) {
+      r = rows[i];
+      var okT = curType === 'all' || r.getAttribute('data-type') === curType;
+      var okP = curPower === 'all' || r.getAttribute('data-power') === curPower;
+      var okQ = matchAny(r.textContent.toLowerCase(), s);
+      var on = okT && okP && okQ;
+      r.style.display = on ? '' : 'none';
+      if (on) { shown++; if (terms.length) highlight(r, terms) }
+    }
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  }
+  function sortRows() {
+    if (!sortKey) return;
+    var sorted = rows.slice().sort(function (a, b) {
+      var va, vb;
+      if (sortKey === 'tier') { va = tierOrder[a.getAttribute('data-tier')]; vb = tierOrder[b.getAttribute('data-tier')] }
+      else if (sortKey === 'type') { va = typeOrder[a.getAttribute('data-type')]; vb = typeOrder[b.getAttribute('data-type')] }
+      else { va = parseFloat(a.getAttribute('data-' + sortKey)); vb = parseFloat(b.getAttribute('data-' + sortKey)) }
+      return (va - vb) * sortDir ||
+        (a.getAttribute('data-tier') < b.getAttribute('data-tier') ? -1 : a.getAttribute('data-tier') > b.getAttribute('data-tier') ? 1 : 0);
+    });
+    for (var i = 0; i < sorted.length; i++) tbody.appendChild(sorted[i]);
+  }
+
+  typesel.onchange = function () { curType = typesel.value; apply() };
+  powersel.onchange = function () { curPower = powersel.value; apply() };
+  q.oninput = apply;
+  each(document.querySelectorAll('#tbl thead th[data-k]'), function (th) {
+    th.onclick = function () {
+      var k = th.getAttribute('data-k');
+      if (sortKey === k) sortDir = -sortDir; else { sortKey = k; sortDir = 1 }
+      each(document.querySelectorAll('#tbl thead th .arr'), function (a) { a.parentNode.removeChild(a) });
+      var arr = document.createElement('span'); arr.className = 'arr';
+      arr.appendChild(document.createTextNode(sortDir > 0 ? ' ▲' : ' ▼'));
+      th.appendChild(arr);
+      sortRows();
+    };
+  });
+
+  var secRows = Array.prototype.slice.call(document.querySelectorAll('#tblsec tbody tr'));
+  var secTbody = document.querySelector('#tblsec tbody');
+  var tagOrder = { peaceful: 0, neutral: 1, nebula: 2, hostile: 3, special: 4, final: 5 };
+  var secKey = null, secDir = 1;
+  function secName(r) { var e = r.querySelector('.wname .loc'); return e ? e.textContent : '' }
+  function sortSectors() {
+    if (!secKey) return;
+    var sorted = secRows.slice().sort(function (a, b) {
+      var va, vb;
+      if (secKey === 'diff') { va = parseFloat(a.getAttribute('data-diff')); vb = parseFloat(b.getAttribute('data-diff')); return (va - vb) * secDir }
+      if (secKey === 'tag')  { va = tagOrder[a.getAttribute('data-tag')]; vb = tagOrder[b.getAttribute('data-tag')]; return (va - vb) * secDir }
+      va = secName(a); vb = secName(b);
+      return va < vb ? -secDir : va > vb ? secDir : 0;
+    });
+    for (var i = 0; i < sorted.length; i++) secTbody.appendChild(sorted[i]);
+  }
+  each(document.querySelectorAll('#tblsec thead th[data-k]'), function (th) {
+    th.onclick = function () {
+      var k = th.getAttribute('data-k');
+      if (secKey === k) secDir = -secDir; else { secKey = k; secDir = 1 }
+      each(document.querySelectorAll('#tblsec thead th .arr'), function (a) { a.parentNode.removeChild(a) });
+      var arr = document.createElement('span'); arr.className = 'arr';
+      arr.appendChild(document.createTextNode(secDir > 0 ? ' ▲' : ' ▼'));
+      th.appendChild(arr);
+      sortSectors();
+    };
+  });
+
+  var qq = document.getElementById('qquests');
+  var qcards = Array.prototype.slice.call(document.querySelectorAll('.qcard'));
+  var qlistEl = document.getElementById('qlist');
+  qq.oninput = function () {
+    var s = qq.value.toLowerCase(), shown = 0, i;
+    var terms = parseTerms(qq.value);
+    unmark(qlistEl);
+    for (i = 0; i < qcards.length; i++) {
+      var on = matchAny(qcards[i].textContent.toLowerCase(), s);
+      qcards[i].style.display = on ? '' : 'none';
+      if (on) { shown++; if (terms.length) highlight(qcards[i], terms) }
+    }
+    document.getElementById('qempty').style.display = shown ? 'none' : 'block';
+  };
+
+  // ---------- фильтр вкладки «Модули» ----------
+  var qa = document.getElementById('qaug');
+  var arows = Array.prototype.slice.call(document.querySelectorAll('#tblaug tbody tr'));
+  var atbody = document.querySelector('#tblaug tbody');
+  function applyA() {
+    var s = qa.value.toLowerCase(), shown = 0;
+    var terms = parseTerms(qa.value);
+    unmark(atbody);
+    for (var i = 0; i < arows.length; i++) {
+      var r = arows[i];
+      var on = matchAny(r.textContent.toLowerCase(), s);
+      r.style.display = on ? '' : 'none';
+      if (on) { shown++; if (terms.length) highlight(r, terms) }
+    }
+    document.getElementById('aempty').style.display = shown ? 'none' : 'block';
+  }
+  function resetAfilter() {
+    qa.value = '';
+    applyA();
+  }
+  qa.oninput = applyA;
+  filtersReady = true;
+
+  // отладочный хук для headless-проверок: index.html#lang=ru&tab=modules
+  // применяет язык и вкладку без кликов; в обычном использовании не срабатывает
+  var mh = (location.hash.match(/lang=([a-zA-Z\-]+)/) || [])[1];
+  if (mh && FLAGS[mh]) applyLang(mh);
+  var mt = (location.hash.match(/tab=([a-z]+)/) || [])[1];
+  if (mt) { var mb = document.querySelector('.tabbtn[data-tab="' + mt + '"]'); if (mb) mb.onclick() }
+})();
+</script>
+</body>
+</html>

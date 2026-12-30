@@ -1,0 +1,512 @@
+{
+   "quests" : [
+      {
+         "id" : "HIDDEN_FEDERATION_BASE_LIST",
+         "kind" : "quest"
+      },
+      {
+         "id" : "QUEST_ESCORT_ARRIVE",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "quest",
+         "id" : "MERCHANT_DELIVER"
+      },
+      {
+         "id" : "MERCHANT_INVESTIGATE",
+         "kind" : "quest"
+      },
+      {
+         "id" : "MERCHANT_INVESTIGATE_DELIVER",
+         "kind" : "quest"
+      },
+      {
+         "id" : "QUEST_STORE_RESCUE",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "quest",
+         "id" : "FEDERATION_BASE_ASSIST"
+      },
+      {
+         "kind" : "quest",
+         "id" : "QUEST_CONSTRUCTIONYARD_LIST"
+      },
+      {
+         "id" : "QUEST_CREWDEAD",
+         "kind" : "quest"
+      },
+      {
+         "id" : "QUEST_MANTIS_INVASION",
+         "kind" : "quest"
+      },
+      {
+         "id" : "MANTIS_NAMED_THIEF_STASH",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "quest",
+         "id" : "DONOR_MANTIS_CHASE2"
+      },
+      {
+         "kind" : "quest",
+         "id" : "ALISON_DEFECTOR_QUEST"
+      },
+      {
+         "kind" : "quest",
+         "id" : "SLUG_UNLOCK_1"
+      },
+      {
+         "id" : "QUEST_SLUG_PIRATE_TRAP2",
+         "kind" : "quest"
+      },
+      {
+         "id" : "SECRET_WORD_ABADOTH",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "quest",
+         "id" : "ZOLTAN_QUEST_PRIMITIVES"
+      },
+      {
+         "kind" : "quest",
+         "id" : "ZOLTAN_PEACE_QUEST2"
+      },
+      {
+         "kind" : "quest",
+         "id" : "ROCK_QUEST_MARRIAGE"
+      },
+      {
+         "kind" : "quest",
+         "id" : "ROCK_UNLOCK2"
+      },
+      {
+         "id" : "ROCK_UNLOCK3",
+         "kind" : "quest"
+      },
+      {
+         "id" : "ENGI_UNLOCK_2FAKE",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "quest",
+         "id" : "ENGI_UNLOCK_2REAL"
+      },
+      {
+         "id" : "ENGI_UNLOCK_3",
+         "kind" : "quest"
+      },
+      {
+         "id" : "CRYSTAL_UNLOCK",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "event",
+         "id" : "DONOR_PONY"
+      },
+      {
+         "kind" : "event",
+         "id" : "DONOR_BLACK_RAVEN"
+      },
+      {
+         "id" : "DONOR_PLAGUE",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "TAVERN_HIRE"
+      },
+      {
+         "kind" : "event",
+         "id" : "FRIENDLY_SLAVER"
+      },
+      {
+         "id" : "GHOST_SHIP",
+         "kind" : "event"
+      },
+      {
+         "id" : "MANTIS_GAMBLE",
+         "kind" : "event"
+      },
+      {
+         "id" : "SLUG_DRINK",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "ZOLTAN_ODD_MOON"
+      },
+      {
+         "id" : "ZOLTAN_FREE_AUGMENT",
+         "kind" : "event"
+      },
+      {
+         "id" : "ZOLTAN_FREE_MAP",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "ENGI_MONSTER"
+      },
+      {
+         "id" : "ROCK_ATHIEST",
+         "kind" : "event"
+      },
+      {
+         "id" : "ROCK_NURSERY",
+         "kind" : "event"
+      },
+      {
+         "id" : "NEBULA_SLUG_FAKE_STORE",
+         "kind" : "event"
+      },
+      {
+         "id" : "NEBULA_BATTLEFIELD",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "PIRATE_SALESMAN"
+      },
+      {
+         "id" : "BROKEN_REBEL_DRONE",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "STRANDED_BEACON"
+      },
+      {
+         "kind" : "event",
+         "id" : "TRAP_BEACON"
+      },
+      {
+         "kind" : "event",
+         "id" : "DISTRESS_STATION_FIRE"
+      },
+      {
+         "id" : "DISTRESS_STATION_DISEASE",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "DISTRESS_TRAPPED_MINER"
+      },
+      {
+         "id" : "DISTRESS_INFESTATION",
+         "kind" : "event"
+      },
+      {
+         "id" : "ROGUE_REBEL",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "REBEL_VS_FEDERATION"
+      },
+      {
+         "id" : "ENGI_REBEL_FIGHT",
+         "kind" : "event"
+      },
+      {
+         "id" : "MANTIS_SUN_FIGHT",
+         "kind" : "event"
+      },
+      {
+         "id" : "ROCK_PIRATE_SUN",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "PIRATE_PULSAR"
+      },
+      {
+         "kind" : "event",
+         "id" : "ENGI_FLEET_DELAY"
+      },
+      {
+         "id" : "FLAGSHIP_CONSTRUCTION",
+         "kind" : "event"
+      },
+      {
+         "id" : "ESCORT_BEACON",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "event",
+         "id" : "MANTIS_FIGHT_CHOICE"
+      },
+      {
+         "kind" : "event",
+         "id" : "CONFUSED_MANTIS"
+      },
+      {
+         "id" : "CONFUSED_MANTIS_HOME",
+         "kind" : "event"
+      },
+      {
+         "id" : "ASTEROID_DERELICT_SHIP",
+         "kind" : "event"
+      },
+      {
+         "id" : "ASTEROID_EXPLORE",
+         "kind" : "event"
+      },
+      {
+         "kind" : "quest",
+         "id" : "CIVILIAN_ASTEROIDS_BEACON"
+      },
+      {
+         "id" : "HELP_MINERS",
+         "kind" : "event"
+      },
+      {
+         "id" : "LANIUS_FIGHT_ASTEROID",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "LANIUS_HARVESTER"
+      },
+      {
+         "id" : "ALISON_MANTIS_CREW",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "DISTRESS_ENGI_REACTOR"
+      },
+      {
+         "id" : "DISTRESS_ENGI_REBEL",
+         "kind" : "event"
+      },
+      {
+         "id" : "DISTRESS_SATELLITE_DEFENSE",
+         "kind" : "event"
+      },
+      {
+         "id" : "ENGI_STATION_DISTRESS",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "event",
+         "id" : "LANIUS_DISTRESS_EMPTY"
+      },
+      {
+         "kind" : "event",
+         "id" : "LANIUS_DISTRESS_FIGHT"
+      },
+      {
+         "id" : "LANIUS_DISTRESS_TOOLATE",
+         "kind" : "event"
+      },
+      {
+         "id" : "LANIUS_DISTRESS_TRAP",
+         "kind" : "event"
+      },
+      {
+         "id" : "LANIUS_MANTIS_DISTRESS",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "LANIUS_ROCK_DISTRESS"
+      },
+      {
+         "kind" : "event",
+         "id" : "LANIUS_SLUG_DISTRESS"
+      },
+      {
+         "id" : "SLUG_DISTRESS_MANTIS",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "SLUG_DISTRESS_QUESTION"
+      },
+      {
+         "id" : "SLUG_DISTRESS_RESCUE",
+         "kind" : "event"
+      },
+      {
+         "id" : "SLUG_DISTRESS_ROCK",
+         "kind" : "event"
+      },
+      {
+         "id" : "SLUG_DISTRESS_TRICK",
+         "kind" : "event"
+      },
+      {
+         "id" : "ZOLTAN_DISTRESS_MANTIS",
+         "kind" : "event"
+      },
+      {
+         "id" : "ZOLTAN_DISTRESS_SHELL",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "NEBULA_AUTO_DEFENSE_ITEM"
+      },
+      {
+         "id" : "NEBULA_AUTO_WARNING",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "NEBULA_LOST_SHIP"
+      },
+      {
+         "id" : "NEBULA_MANTIS_CHOICE",
+         "kind" : "event"
+      },
+      {
+         "id" : "NEBULA_PIRATE_SMUGGLE",
+         "kind" : "event"
+      },
+      {
+         "id" : "NEBULA_REBEL_BOARDING",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "NEBULA_REBEL_CHASE"
+      },
+      {
+         "kind" : "event",
+         "id" : "NEBULA_REBEL_UNDETECTED"
+      },
+      {
+         "id" : "NEBULA_ROCK_RACIST",
+         "kind" : "event"
+      },
+      {
+         "id" : "NEBULA_SLUG_CHOOSE_DEATH",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "NEBULA_SLUG_DOORS"
+      },
+      {
+         "id" : "NEBULA_SLUG_HULLFIX",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "NEBULA_SLUG_MANTIS"
+      },
+      {
+         "id" : "NEBULA_SLUG_MEDBAY",
+         "kind" : "event"
+      },
+      {
+         "id" : "NEBULA_SLUG_OXYGEN",
+         "kind" : "event"
+      },
+      {
+         "id" : "NEBULA_SLUG_PIRATE",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "NEBULA_TRADER"
+      },
+      {
+         "id" : "NEBULA_WEAPONS_TRADER",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "NEBULA_ZOLTAN_EYE"
+      },
+      {
+         "id" : "NEBULA_ZOLTAN_ROCK",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "AUTO_REFUEL_STATION"
+      },
+      {
+         "id" : "FUELING_STATION",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "FUEL_TRADER"
+      },
+      {
+         "kind" : "event",
+         "id" : "LANIUS_FUELING_STATION"
+      },
+      {
+         "id" : "LANIUS_TRADER",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "PIRATE_STATION_CROPS"
+      },
+      {
+         "id" : "REFUEL_STATION",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "REFUGEE_TRADER"
+      },
+      {
+         "id" : "REPAIR_STATION",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "SELL_DRONES_STATION"
+      },
+      {
+         "id" : "SELL_MISSILES_STATION",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "SQUAT_REFUEL_STATION"
+      },
+      {
+         "id" : "STATION_SICK",
+         "kind" : "event"
+      },
+      {
+         "id" : "TRADER_CIV",
+         "kind" : "event"
+      },
+      {
+         "id" : "TRADER_UPGRADES",
+         "kind" : "event"
+      },
+      {
+         "id" : "ZOLTAN_TRADE_HUB",
+         "kind" : "quest"
+      },
+      {
+         "kind" : "event",
+         "id" : "BOSS_FLEETS_BOTH_FIGHT"
+      },
+      {
+         "id" : "BOSS_FLEETS_FED",
+         "kind" : "event"
+      },
+      {
+         "id" : "BOSS_REPAIR_STATION",
+         "kind" : "event"
+      },
+      {
+         "kind" : "event",
+         "id" : "BOSS_SCOUT"
+      },
+      {
+         "kind" : "event",
+         "id" : "BOSS_SCOUT_RESCUE"
+      }
+   ]
+}

@@ -1,0 +1,124 @@
+{
+   "sectors" : [
+      {
+         "id" : "CIVILIAN_SECTOR",
+         "color" : "#3fa06b",
+         "tag" : "peaceful",
+         "diff" : 1
+      },
+      {
+         "diff" : 1,
+         "color" : "#4da56e",
+         "id" : "STANDARD_SPACE",
+         "tag" : "peaceful"
+      },
+      {
+         "tag" : "peaceful",
+         "color" : "#7ac74f",
+         "id" : "ENGI_HOME",
+         "diff" : 2
+      },
+      {
+         "diff" : 2,
+         "tag" : "neutral",
+         "color" : "#58b09c",
+         "id" : "ENGI_SECTOR"
+      },
+      {
+         "diff" : 3,
+         "color" : "#8e6bbf",
+         "id" : "SLUG_SECTOR",
+         "tag" : "nebula"
+      },
+      {
+         "color" : "#9d7fd1",
+         "id" : "NEBULA_SECTOR",
+         "tag" : "nebula",
+         "diff" : 3
+      },
+      {
+         "tag" : "nebula",
+         "id" : "SLUG_HOME",
+         "color" : "#7d5bb5",
+         "diff" : 4
+      },
+      {
+         "color" : "#e0c04a",
+         "id" : "ZOLTAN_SECTOR",
+         "tag" : "hostile",
+         "diff" : 4
+      },
+      {
+         "diff" : 5,
+         "id" : "ZOLTAN_HOME",
+         "color" : "#d4af37",
+         "tag" : "hostile"
+      },
+      {
+         "tag" : "hostile",
+         "color" : "#b0413e",
+         "id" : "PIRATE_SECTOR",
+         "diff" : 5
+      },
+      {
+         "tag" : "hostile",
+         "id" : "ROCK_SECTOR",
+         "color" : "#d9803b",
+         "diff" : 5
+      },
+      {
+         "tag" : "hostile",
+         "color" : "#c96a2e",
+         "id" : "ROCK_HOME",
+         "diff" : 6
+      },
+      {
+         "diff" : 6,
+         "color" : "#d84a49",
+         "id" : "MANTIS_SECTOR",
+         "tag" : "hostile"
+      },
+      {
+         "tag" : "hostile",
+         "color" : "#a03030",
+         "id" : "REBEL_SECTOR",
+         "diff" : 6
+      },
+      {
+         "color" : "#c33f3e",
+         "id" : "MANTIS_HOME",
+         "tag" : "hostile",
+         "diff" : 7
+      },
+      {
+         "diff" : 7,
+         "tag" : "hostile",
+         "id" : "REBEL_SECTOR_MINIBOSS",
+         "color" : "#cc3838"
+      },
+      {
+         "color" : "#7d95b5",
+         "id" : "LANIUS_SECTOR",
+         "tag" : "hostile",
+         "diff" : 7
+      },
+      {
+         "diff" : 8,
+         "tag" : "special",
+         "color" : "#4fc3f7",
+         "id" : "CRYSTAL_HOME"
+      },
+      {
+         "diff" : 8,
+         "id" : "FINAL",
+         "color" : "#ff4d5a",
+         "tag" : "final"
+      }
+   ],
+   "diff_colors" : {
+      "hard" : "#ff9a3d",
+      "easy" : "#4cb878",
+      "brutal" : "#ff4d5a",
+      "mid" : "#ffd24a"
+   }
+}

@@ -1,3 +1,5 @@
+# ОДНОРАЗОВЫЙ исследовательский скрипт: пути заточены под момент написания,
+# к текущей схеме src/data не приспособлен. В репозитории — как история происхождения данных.
 use strict; use warnings; use utf8;
 binmode STDOUT, ':encoding(UTF-8)';
 my $dat = "/e/Games/Steam Games/steamapps/common/FTL Faster Than Light/ftl.dat";

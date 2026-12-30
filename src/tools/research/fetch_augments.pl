@@ -1,4 +1,6 @@
 #!/usr/bin/perl
+# ОДНОРАЗОВЫЙ исследовательский скрипт: пути заточены под момент написания,
+# к текущей схеме src/data не приспособлен. В репозитории — как история происхождения данных.
 # Скачивает страницу вики «Augments» (эффекты скрытых аугментаций) в aug_wiki/.
 use strict; use warnings; use utf8;
 use JSON::PP;
@@ -6,7 +8,7 @@ use Encode qw(decode);
 binmode STDOUT, ':encoding(UTF-8)';
 
 my $UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
-my $dir = '/c/Users/tstes/ftl-tier-list/aug_wiki';
+my $dir = '/c/Users/tstes/AppData/Local/Temp/ftl-research/aug_wiki';
 mkdir $dir unless -d $dir;
 
 sub api_get {

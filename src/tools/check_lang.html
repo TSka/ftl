@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>check_lang</title>
+<style>
+body { background: #fff; color: #000; font: 14px/1.5 Consolas, monospace; margin: 8px }
+.ok { color: #0a0 } .bad { color: #c00 } .row { margin: 2px 0 }
+iframe { width: 1400px; height: 2600px; border: 1px solid #999; margin-top: 10px }
+</style>
+</head>
+<body>
+<div id="out">loading…</div>
+<iframe id="f" src="../../index.html"></iframe>
+<script>
+(function () {
+  var q = location.search;
+  function param(n) { var m = q.match(new RegExp('[?&]' + n + '=([^&]+)')); return m ? decodeURIComponent(m[1]) : '' }
+  var lang = param('lang') || 'en';
+  var tab = param('tab');
+  var f = document.getElementById('f');
+  if (lang !== 'en' || tab) f.src = '../../index.html#' + (lang !== 'en' ? 'lang=' + lang : '') + (tab ? (lang !== 'en' ? '&' : '') + 'tab=' + tab : '');
+  f.onload = function () {
+    try {
+      var d = f.contentDocument, w = f.contentWindow;
+      var rows = [];
+      function add(label, val, ok) {
+        rows.push('<div class="row ' + (ok === undefined ? '' : ok ? 'ok' : 'bad') + '"><b>' + label + ':</b> ' + val + '</div>');
+      }
+      var html = d.documentElement;
+      add('lang attr', html.getAttribute('lang'), html.getAttribute('lang') === lang);
+      add('title', d.title);
+      add('html lang tag', (d.documentElement.outerHTML.match(/<[hH][tT][mM][lL][^>]*>/) || ['-'])[0]);
+      var t = d.getElementById('langcode'); add('langcode btn', t ? t.textContent : '-');
+      var w0 = d.querySelector('#tbl tbody tr');
+      add('weapon1', w0 ? w0.querySelector('.loc').textContent + ' / ' + w0.querySelector('.en').textContent : '-');
+      var cells = w0 ? w0.querySelectorAll('td') : [];
+      add('weapon1 type/charge/damage', cells[2] ? cells[2].textContent + ' | ' + cells[4].textContent + ' | ' + cells[5].textContent : '-');
+      var price = cells[6] ? cells[6].textContent.replace(/\s+/g, ' ') : '-';
+      add('weapon1 price', price);
+      var q0 = d.querySelector('.qcard');
+      add('qcard1', q0 ? q0.querySelector('.qtitle').textContent : '-');
+      var leg = d.querySelector('#tab-modules .legend');
+      add('modules legend: first child of section', leg && leg.previousElementSibling === null && leg.parentNode.className === 'tab' ? 'yes (fixed)' : 'no: ' + (leg ? leg.parentNode.className : '-'));
+      var f2 = d.querySelector('[data-lh="ui_footer_2"]');
+      add('footer link', f2 && f2.querySelector('a') ? 'link ok' : 'NO LINK');
+      add('empty msg', d.getElementById('empty').textContent);
+      var cyr = null;
+      function skipped(el) { while (el) { var t = (el.tagName || '').toLowerCase(); if (t === 'script' || t === 'style' || el.id === 'langpanel') return true; el = el.parentNode } return false }
+      var walker = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT, null, false);
+      while (walker.nextNode()) { var s = walker.currentNode.nodeValue; if (/[А-Яа-яЁё]/.test(s) && !skipped(walker.currentNode.parentNode)) { cyr = s.slice(0, 60); break } }
+      add('cyrillic visible at ' + lang, cyr === null ? 'none' : cyr, cyr === null);
+      document.getElementById('out').innerHTML = rows.join('');
+      document.body.setAttribute('data-result', rows.join('').replace(/<[^>]+>/g, ' '));
+      document.title = 'check done: ' + lang;
+    } catch (e) {
+      document.getElementById('out').textContent = 'ERROR: ' + e.message;
+    }
+  };
+})();
+</script>
+</body>
+</html>

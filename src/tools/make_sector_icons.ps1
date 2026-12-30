@@ -1,9 +1,9 @@
-# Генерирует цветные кружки секторов (стиль карты FTL): icons/sector_<id>.png
-# Использование: pwsh make_sector_icons.ps1 <проект>
+# Генерирует цветные кружки секторов (стиль карты FTL): src/icons/sector_<id>.png
+# Использование: pwsh src/tools/make_sector_icons.ps1 <корень-проекта>
 param([Parameter(Mandatory=$true)][string]$Proj)
 Add-Type -AssemblyName System.Drawing
 
-$sectors = (Get-Content "$Proj\sectors.json" -Raw -Encoding UTF8 | ConvertFrom-Json).sectors
+$sectors = (Get-Content "$Proj\src\data\sectors.json" -Raw -Encoding UTF8 | ConvertFrom-Json).sectors
 foreach ($s in $sectors) {
   $bmp = New-Object System.Drawing.Bitmap 22, 22
   $g = [System.Drawing.Graphics]::FromImage($bmp)
@@ -17,7 +17,7 @@ foreach ($s in $sectors) {
   $light = [System.Drawing.Color]::FromArgb(120, 255, 255, 255)
   $g.FillEllipse((New-Object System.Drawing.SolidBrush $light), 6, 5, 7, 5)
   $g.Dispose()
-  $bmp.Save("$Proj\icons\sector_$($s.id).png", [System.Drawing.Imaging.ImageFormat]::Png)
+  $bmp.Save("$Proj\src\icons\sector_$($s.id).png", [System.Drawing.Imaging.ImageFormat]::Png)
   $bmp.Dispose()
 }
 Write-Host "OK: кружки для $($sectors.Count) секторов"

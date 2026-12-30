@@ -1,3 +1,5 @@
+# ОДНОРАЗОВЫЙ исследовательский скрипт: пути заточены под момент написания,
+# к текущей схеме src/data не приспособлен. В репозитории — как история происхождения данных.
 use strict; use warnings; use utf8;
 use Encode qw(decode);
 binmode STDOUT, ':encoding(UTF-8)';

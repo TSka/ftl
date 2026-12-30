@@ -1,0 +1,164 @@
+{
+   "augments" : [
+      {
+         "tier" : "S",
+         "id" : "WEAPON_PREIGNITE"
+      },
+      {
+         "id" : "SHIELD_RECHARGE",
+         "tier" : "S"
+      },
+      {
+         "id" : "CLOAK_FIRE",
+         "tier" : "A"
+      },
+      {
+         "tier" : "A",
+         "id" : "BATTERY_BOOSTER"
+      },
+      {
+         "tier" : "A",
+         "id" : "BACKUP_DNA"
+      },
+      {
+         "id" : "FIRE_EXTINGUISHERS",
+         "tier" : "A"
+      },
+      {
+         "id" : "CREW_STIMS",
+         "tier" : "A"
+      },
+      {
+         "id" : "ZOLTAN_BYPASS",
+         "tier" : "A"
+      },
+      {
+         "tier" : "A",
+         "id" : "ADV_SCANNERS"
+      },
+      {
+         "id" : "AUTO_COOLDOWN",
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "id" : "EXPLOSIVE_REPLICATOR"
+      },
+      {
+         "id" : "ION_ARMOR",
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "id" : "HACKING_STUN"
+      },
+      {
+         "id" : "ROCK_ARMOR",
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "id" : "FLEET_DISTRACTION"
+      },
+      {
+         "id" : "FTL_BOOSTER",
+         "tier" : "B"
+      },
+      {
+         "id" : "TELEPORT_HEAL",
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "id" : "DRONE_RECOVERY"
+      },
+      {
+         "id" : "LIFE_SCANNER",
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "id" : "NANO_MEDBAY"
+      },
+      {
+         "id" : "O2_MASKS",
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "id" : "SYSTEM_CASING"
+      },
+      {
+         "id" : "FTL_JUMPER",
+         "tier" : "B"
+      },
+      {
+         "tier" : "B",
+         "id" : "FTL_JAMMER"
+      },
+      {
+         "tier" : "C",
+         "id" : "DEFENSE_SCRAMBLER"
+      },
+      {
+         "tier" : "C",
+         "id" : "REPAIR_ARM"
+      },
+      {
+         "id" : "SCRAP_COLLECTOR",
+         "tier" : "C"
+      },
+      {
+         "id" : "DRONE_SPEED",
+         "tier" : "C"
+      },
+      {
+         "id" : "CRYSTAL_SHARDS",
+         "tier" : "C"
+      },
+      {
+         "id" : "SLUG_GEL",
+         "tier" : "C"
+      },
+      {
+         "tier" : "C",
+         "id" : "HULL_ARMOR"
+      },
+      {
+         "id" : "ADV_HULL_ARMOR",
+         "tier" : "C"
+      },
+      {
+         "tier" : "C",
+         "id" : "HEAT_RESIST"
+      },
+      {
+         "tier" : "C",
+         "id" : "FLIGHT_SUITS"
+      },
+      {
+         "tier" : "C",
+         "id" : "SHIP_SEALING"
+      },
+      {
+         "tier" : "C",
+         "id" : "PERSONAL_TELEPORTER"
+      },
+      {
+         "tier" : "C",
+         "id" : "MISSILE_REPLICATOR"
+      },
+      {
+         "tier" : "C",
+         "id" : "EXTERNAL_AI"
+      },
+      {
+         "id" : "INTERNAL_AI",
+         "tier" : "C"
+      },
+      {
+         "id" : "ENCODED_DISTRESS",
+         "tier" : "C"
+      }
+   ]
+}

@@ -1,10 +1,12 @@
 #!/usr/bin/perl
+# ОДНОРАЗОВЫЙ исследовательский скрипт: пути заточены под момент написания,
+# к текущей схеме src/data не приспособлен. В репозитории — как история происхождения данных.
 # Сопоставление квестов с локальными страницами вики.
 use strict; use warnings; use utf8;
 use JSON::PP;
 binmode STDOUT, ':encoding(UTF-8)';
 
-my $dir = '/c/Users/tstes/ftl-tier-list/quests_wiki';
+my $dir = '/c/Users/tstes/AppData/Local/Temp/ftl-research/quests_wiki';
 my %pages;
 for my $sub ('pages', '.') {
   opendir my $dh, "$dir/$sub" or next;
@@ -18,7 +20,7 @@ for my $sub ('pages', '.') {
 }
 print "страниц: ", scalar(keys %pages), "\n";
 
-open my $qf, '<:raw', '/c/Users/tstes/ftl-tier-list/quests.json' or die $!;
+open my $qf, '<:raw', '/c/Users/tstes/AppData/Local/Temp/ftl-research/quests.json' or die $!;
 local $/; my $qj = <$qf>; close $qf;
 my @quests = @{JSON::PP::decode_json($qj)->{quests}};
 

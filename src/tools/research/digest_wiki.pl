@@ -1,9 +1,11 @@
 #!/usr/bin/perl
+# ОДНОРАЗОВЫЙ исследовательский скрипт: пути заточены под момент написания,
+# к текущей схеме src/data не приспособлен. В репозитории — как история происхождения данных.
 # Компактные выдержки wikitext: без шаблонов-ссылок и служебного мусора.
 use strict; use warnings; use utf8;
 binmode STDOUT, ':encoding(UTF-8)';
 
-my $dir = '/c/Users/tstes/ftl-tier-list/quests_wiki';
+my $dir = '/c/Users/tstes/AppData/Local/Temp/ftl-research/quests_wiki';
 my %pages;
 for my $sub ('pages', '.') {
   opendir my $dh, "$dir/$sub" or next;

@@ -1,7 +1,8 @@
 #!/usr/bin/perl
 # Скачивает иконки оружия с FTL Wiki (Fandom) в указанную папку
 # и проверяет каждую: сигнатура PNG + размеры из IHDR совпадают с ожидаемыми.
-# Использование: perl fetch_icons.pl <папка-для-иконок>
+# Использование: perl src/tools/fetch_icons.pl src/icons
+# (иконки оружия лежат в src/icons; папка указывается аргументом)
 use strict;
 use warnings;
 use URI::Escape qw(uri_escape_utf8);
