@@ -664,6 +664,17 @@ for my $w (@w) {
 }
 for (@rows) { s/ICON_([A-Za-z0-9&.,_\-]+)/$icon64{$1} ? $icon64{$1} : die "нет иконки $1"/ge }
 
+# favicon: иконка из FTLGame.exe (см. make_favicon.ps1), инлайн data-URI
+my $favicon = do {
+  open my $ff, '<:raw', "$icons_dir/favicon.png"
+    or die "нет $icons_dir/favicon.png — запустите: pwsh src/tools/make_favicon.ps1 <корень>\n";
+  local $/; my $png = <$ff>; close $ff;
+  die "favicon.png: не PNG\n" unless substr($png, 0, 8) eq "\x89PNG\r\n\x1a\n";
+  my ($fw, $fh) = unpack('NN', substr($png, 16, 8));   # IHDR: ширина/высота big-endian
+  die "favicon.png: ожидался 64x64, получено ${fw}x${fh}\n" unless $fw == 64 && $fh == 64;
+  'data:image/png;base64,' . encode_base64($png, '');
+};
+
 # ---------- HTML ----------
 my $typesJs = join ',', map { sprintf '%s:%d', $_, $types->{$_} } sort { $types->{$a} <=> $types->{$b} } keys %$types;
 my $typeBtns = join '', map {
@@ -743,6 +754,7 @@ $html =~ s/__FLAGSJSON__/$flagsJson/;
 $html =~ s/__LANGCODES__/$langcodes/;
 $html =~ s/__LANGOPTS__/$langopts/;
 $html =~ s/__TYPEOPTS__/$typeBtns/;
+$html =~ s/__FAVICON__/$favicon/;
 # тексты базового языка: __L:ключ__ — экранированный, __H:ключ__ — HTML (ссылки в подвале)
 $html =~ s{__L:([A-Za-z0-9_]+)__}{ esc(base($1)) }ge;
 $html =~ s{__H:([A-Za-z0-9_]+)__}{ base($1) }ge;

@@ -72,17 +72,19 @@ src/
   i18n/                 ← en.json ru.json de.json es.json fr.json it.json ja.json pl.json pt.json
                           zh-Hans.json — плоские словари {ключ: текст}, ключи отсортированы
   icons/                ← 41 PNG оружия (Fandom) + 19 кружков секторов (генерируются)
+                          + favicon.png (иконка из FTLGame.exe, 64×64)
   template.html         ← HTML/CSS/JS страницы; плейсхолдеры:
                           __WROWS__ __MROWS__ __AROWS__ __SROWS__ __QCARDS__ — строки таблиц/карточек,
                           __TYPES__ __TYPEOPTS__ — фильтры оружия, __LOCJSON__ __FLAGSJSON__
                           __LANGCODES__ __LANGOPTS__ __LANGFLAG_EN__ — словарь и переключатель,
                           __L:key__ — английский текст (экранированный), __H:key__ — HTML-текст
-                          (ссылка на вики в подвале)
+                          (ссылка на вики в подвале), __FAVICON__ — data-URI favicon.png
   tools/
     build.pl            ← сборка index.html
     publish.pl          ← публикация на gh-pages
     fetch_icons.pl      ← скачивает 41 иконку оружия с Fandom (см. «Происхождение данных»)
     make_sector_icons.ps1 ← генерирует кружки секторов в src/icons
+    make_favicon.ps1    ← извлекает иконку из FTLGame.exe → src/icons/favicon.png
     make_sheet.ps1      ← контрольный лист всех PNG (сетка с подписями)
     check_lang.html     ← страница-проверка: грузит index.html во фрейме, выполняет проверки
     check_page.ps1      ← драйвер: pwsh + WebBrowser (IE-движок), печатает результаты в stdout
@@ -120,6 +122,9 @@ src/
   `Hull_Laser_1%262.png`, `Artemis%2C_Pegasus_Missiles.png`).
 - **Кружки секторов** — генерируются `make_sector_icons.ps1` из цветов `sectors.json` (22×22,
   тёмная кайма и блик, как «бусины» на карте FTL).
+- **Favicon** — иконка `FTLGame.exe` (© Subset Games): `make_favicon.ps1` извлекает её через
+  shell32 `SHDefExtractIcon` (256×256, индекс 0) и уменьшает до 64×64 (HighQualityBicubic);
+  `build.pl` встраивает PNG как base64 data-URI в `<link rel="icon">`.
 - Составы по тирам (генерируются из JSON, здесь — для контроля):
   - оружие S: Burst Laser II, Flak I, Heavy Laser I, Halberd Beam, Ion Blast II, Ion Bomb, Vulcan;
   - системы S: Shields, Cloaking; A: Engines, Weapon Control, Hacking, Crew Teleporter, Clone Bay;
